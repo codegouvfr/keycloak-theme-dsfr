@@ -9,12 +9,16 @@ const { useI18n, ofTypeI18n } = i18nBuilder
        en: {
             "or-login-with-email": "Or sign in with your email",
             "accountTemporarilyDisabledMessage": "Invalid username or password.",
-            "accountPermanentlyDisabledMessage": "Invalid username or password."
+            "accountPermanentlyDisabledMessage": "Invalid username or password.",
+            "or": "or",
+            "passkey-doAuthenticate": "Sign in with Passkey"
         },
         fr: {
             "or-login-with-email": "Ou connectez-vous avec votre email",
             "accountTemporarilyDisabledMessage": "Nom d'utilisateur ou mot de passe invalide.",
-            "accountPermanentlyDisabledMessage": "Nom d'utilisateur ou mot de passe invalide."
+            "accountPermanentlyDisabledMessage": "Nom d'utilisateur ou mot de passe invalide.",
+            "or": "ou",
+            "passkey-doAuthenticate": "Se connecter avec une clé d’accès"
         }
     })
     .build();

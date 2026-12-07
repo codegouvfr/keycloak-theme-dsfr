@@ -50,6 +50,16 @@ export const WithInvalidCredential: Story = {
     )
 };
 
+export const WithPasskeys: Story = {
+    render: () => (
+        <KcPageStory
+            kcContext={{
+                enableWebAuthnConditionalUI: true
+            }}
+        />
+    )
+};
+
 export const WithoutRegistration: Story = {
     render: () => (
         <KcPageStory
