@@ -18,6 +18,7 @@ import { headerFooterDisplayItem } from "@codegouvfr/react-dsfr/Display";
 import { fr } from "@codegouvfr/react-dsfr";
 import { getColorScheme } from "../shared/getColorScheme";
 import { getNoticeSeverityOrDefault } from "../shared/noticeSeverity";
+import { getOperatorLogo } from "../shared/operatorLogo";
 
 startReactDsfr({ defaultColorScheme: getColorScheme({ kcContextDarkMode: undefined }) ?? "system" });
 
@@ -64,6 +65,11 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                     href: referrer?.url ?? "#",
                     title: "Accueil"
                 }}
+                operatorLogo={getOperatorLogo({
+                    src: kcContext.properties.DSFR_THEME_OPERATOR_LOGO,
+                    alt: kcContext.properties.DSFR_THEME_OPERATOR_LOGO_ALT,
+                    resourcesPath: url.resourcesPath
+                })}
                 serviceTitle={
                     <span
                         dangerouslySetInnerHTML={{

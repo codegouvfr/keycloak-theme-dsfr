@@ -31,9 +31,37 @@ DSFR_THEME_BRAND_TOP
 DSFR_NOTICE_TITLE
 DSFR_NOTICE_DESCRIPTION
 DSFR_NOTICE_SEVERITY
+DSFR_THEME_OPERATOR_LOGO
+DSFR_THEME_OPERATOR_LOGO_ALT
 ```
 
 These variables should be made available to the process running Keycloak on your server.
+
+`DSFR_THEME_OPERATOR_LOGO` displays an operator logo (horizontal) in the header. A relative path is resolved
+against the theme resources (`img/logo.svg` → `<resourcesPath>/img/logo.svg`); an absolute URL or a path
+starting with `/` is used as is. `DSFR_THEME_OPERATOR_LOGO_ALT` is its alternative text.
+
+### Per-realm customization with a child theme
+
+Environment variables apply to every realm of the Keycloak instance. To customize one realm only, ship a
+child theme whose `theme.properties` declares `parent=DSFR` and overrides the values, then select it for that
+realm:
+
+```properties
+# theme/my-service/login/theme.properties (same for account/)
+parent=DSFR
+DSFR_THEME_SERVICE_TITLE=My service
+DSFR_THEME_OPERATOR_LOGO=img/my-service-logo.svg
+DSFR_THEME_OPERATOR_LOGO_ALT=My service
+```
+
+The logo goes in `theme/my-service/login/resources/img/`. Pages, scripts and styles are inherited from `DSFR`.
+
+### Identity-provider-only login page
+
+When the realm does not require the `password` credential (`requiredCredentials` without `password`), the
+login page hides the username/password form and only shows the identity providers (ProConnect,
+FranceConnect…).
 
 If you are deploying Keycloak on Kubernetes using Helm, here's how to configure your settings:
 

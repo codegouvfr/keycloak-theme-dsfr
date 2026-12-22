@@ -19,6 +19,7 @@ import "@codegouvfr/react-dsfr/main.css";
 import { startReactDsfr } from "@codegouvfr/react-dsfr/spa";
 import { getColorScheme } from "../shared/getColorScheme";
 import { getNoticeSeverityOrDefault } from "../shared/noticeSeverity";
+import { getOperatorLogo } from "../shared/operatorLogo";
 
 let isDsfrStarted = false;
 
@@ -98,6 +99,11 @@ export default function Template(props: Props) {
                     href: kcContext.client?.baseUrl || redirectUrlOrigin,
                     title: kcContext.realm.displayName
                 }}
+                operatorLogo={getOperatorLogo({
+                    src: kcContext.properties.DSFR_THEME_OPERATOR_LOGO,
+                    alt: kcContext.properties.DSFR_THEME_OPERATOR_LOGO_ALT,
+                    resourcesPath: url.resourcesPath
+                })}
                 serviceTitle={
                     <span
                         dangerouslySetInnerHTML={{

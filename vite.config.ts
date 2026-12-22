@@ -27,6 +27,9 @@ export default defineConfig({
                 { name: "DSFR_THEME_SERVICE_TITLE", default: "" },
                 { name: "DSFR_THEME_SERVICE_TAG_LINE", default: "" },
                 { name: "DSFR_THEME_BRAND_TOP", default: "République<br/>Française" },
+                // Logo opérateur du header : chemin relatif aux ressources du thème ou URL absolue.
+                { name: "DSFR_THEME_OPERATOR_LOGO", default: "" },
+                { name: "DSFR_THEME_OPERATOR_LOGO_ALT", default: "" },
                 { name: "DSFR_NOTICE_TITLE", default: "" },
                 { name: "DSFR_NOTICE_DESCRIPTION", default: "" },
                 { name: "DSFR_NOTICE_SEVERITY", default: "info" },

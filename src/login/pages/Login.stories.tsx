@@ -309,6 +309,44 @@ export const WithoutPasswordField: Story = {
     )
 };
 
+/** Realm sans credential `password` requis : seul le bouton ProConnect est proposé. */
+export const WithProConnectOnly: Story = {
+    render: () => (
+        <KcPageStory
+            kcContext={{
+                realm: { password: false },
+                social: {
+                    displayInfo: true,
+                    providers: [
+                        {
+                            loginUrl: "proConnect",
+                            alias: "proconnect",
+                            providerId: "agentconnect",
+                            displayName: "ProConnect",
+                            iconClasses: ""
+                        }
+                    ]
+                }
+            }}
+        />
+    )
+};
+
+/** Logo opérateur dans le header (propriété `DSFR_THEME_OPERATOR_LOGO`). */
+export const WithOperatorLogo: Story = {
+    render: () => (
+        <KcPageStory
+            kcContext={{
+                properties: {
+                    DSFR_THEME_SERVICE_TITLE: "Nom du service",
+                    DSFR_THEME_OPERATOR_LOGO: "/favicon-32x32.png",
+                    DSFR_THEME_OPERATOR_LOGO_ALT: "Logo de l'opérateur"
+                }
+            }}
+        />
+    )
+};
+
 export const WithErrorMessage: Story = {
     render: () => (
         <KcPageStory
